@@ -1,0 +1,15 @@
+name: Provenance on tag
+
+'on':
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Record tag and commit
+        run: printf '%s %s\n' "$GITHUB_REF" "$GITHUB_SHA"
